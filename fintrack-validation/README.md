@@ -1,70 +1,95 @@
-# FinTrack Validation API
+# FinTrack API
 
-API REST simples em Java e Spring Boot para validar transações financeiras usando o padrão de projeto **Chain of Responsibility**.
+API REST desenvolvida em Java com Spring Boot para validação de transações financeiras, utilizando o padrão de projeto **Chain of Responsibility**.
 
-## Objetivo
+## Sobre o projeto
 
-Receber uma transação e executar uma sequência de validações. Cada validador verifica uma regra e encaminha a transação ao próximo validador somente quando a regra atual é aprovada.
+O FinTrack é um projeto desenvolvido com o objetivo de aplicar conceitos de programação Java, desenvolvimento de APIs REST e padrões de projeto.
 
-## Tecnologias
+A aplicação recebe informações de transações financeiras e executa uma sequência de validações antes de aceitar os dados.
+
+## Tecnologias utilizadas
 
 - Java 21
-- Spring Boot 3
-- Spring Web
+- Spring Boot
 - Maven
-- JUnit 5
+- API REST
+- Chain of Responsibility
 
-## Padrão aplicado: Chain of Responsibility
+## Funcionalidades
 
-A cadeia é montada no `TransactionService`, nesta ordem:
+- Recebimento de transações financeiras.
+- Validação de valores positivos.
+- Validação de categorias.
+- Validação do tipo de transação.
+- Retorno de respostas HTTP de sucesso ou erro.
 
-1. `ValueValidation`: exige um valor maior que zero.
-2. `CategoryValidation`: exige uma categoria preenchida.
-3. `TypeValidation`: aceita somente `INCOME` ou `EXPENSE`.
+## Padrão de projeto: Chain of Responsibility
 
-Se uma regra falhar, o fluxo é interrompido e a API retorna HTTP 400.
+O padrão Chain of Responsibility permite organizar validações em uma sequência de responsabilidades.
 
-## Como executar
+No FinTrack, cada validador verifica uma condição específica da transação. Caso alguma validação não seja atendida, o processo é interrompido e uma resposta de erro é retornada.
 
-É necessário ter Java 21 e Maven instalados.
+Essa abordagem facilita a organização, manutenção e expansão do código.
 
-Na pasta do projeto, execute:
+## Endpoint
 
-```bash
-mvn spring-boot:run
-```
+**Cadastrar e validar uma transação**
 
-A API ficará disponível em `http://localhost:8080`.
+`POST /api/transactions`
 
-## Como testar
-
-Faça uma requisição `POST` para:
-
-`http://localhost:8080/api/transactions`
-
-Com o cabeçalho `Content-Type: application/json` e o corpo:
+Exemplo de requisição:
 
 ```json
 {
   "description": "Compra no mercado",
   "amount": 150.00,
-  "category": "Alimentação",
+  "category": "Alimentacao",
   "type": "EXPENSE"
 }
 ```
 
-Uma transação válida retorna HTTP 201.
+Tipos de transação aceitos:
 
-### Exemplo de erro
+- `INCOME`: Receita.
+- `EXPENSE`: Despesa.
 
-Se o valor for zero, a API retorna HTTP 400 com uma mensagem explicando que o valor deve ser maior que zero.
+## Como executar o projeto
 
-## Executar os testes
+1. Clone o repositório:
 
 ```bash
-mvn test
+git clone https://github.com/annaschneider-eng/fintrack-validation-api.git
 ```
 
-## Observação
+2. Entre na pasta do projeto:
 
-Esta é uma versão didática: as transações não são persistidas em banco de dados. O foco é demonstrar o padrão Chain of Responsibility de forma pequena e clara.
+```bash
+cd fintrack-validation-api
+```
+
+3. Execute a aplicação com Maven:
+
+```bash
+mvn spring-boot:run
+```
+
+4. A API estará disponível em:
+
+`http://localhost:8080`
+
+## Testes
+
+A API pode ser testada utilizando ferramentas como Postman, Insomnia ou PowerShell, enviando requisições HTTP para o endpoint disponível.
+
+Foram realizados testes com transações válidas e inválidas para verificar o funcionamento das validações.
+
+## Objetivo de aprendizado
+
+Este projeto representa minha prática em desenvolvimento backend com Java, aplicando conceitos de orientação a objetos, construção de APIs REST e padrões de projeto.
+
+---
+
+**Desenvolvido por Anna Schneider**
+
+[GitHub](https://github.com/annaschneider-eng)
